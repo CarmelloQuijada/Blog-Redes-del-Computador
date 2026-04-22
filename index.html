@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redes del computador</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=V55gHf9RZmytJ43pD1ESD4NVnhKcZhlhftLEaNLQZLuYU2TNmqAMocaxDrB7RMBbLJgGMnDZ3gzVDNTmiK6WzfHZeMGbyDqfIPXcx9GAHcNRj7mciwFp_X7m5JtmERV2X1NQPgueDNRejutqoaX2LJ56GqgmRMGmDWIfDHbbaDoyVpeR_Q5OaIqr3nK__4ephYrBHqEZt-pJHqjjXTgZyeIu4tuRgo_XfFdWW4A2OkhynMIR83jFIQNGA45X0lXQRqlyE8m_TNegfHZy6mmliw" charset="UTF-8"></script><style>
+        :root {
+            --bg-deep: #0f172a;
+            --primary: #8b5cf6;
+            --secondary: #d946ef;
+            --accent: #f59e0b;
+            --glass: rgba(15, 23, 42, 0.6);
+            --glass-border: rgba(139, 92, 246, 0.3);
+            --text-light: #f8fafc;
+            --text-dim: #cbd5e1;
+            --fs-body: 1.15rem;
+            --fs-h1: clamp(3rem, 7vw, 6rem);
+            --fs-h2: clamp(1.8rem, 4vw, 3rem);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-deep);
+            color: var(--text-light);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(139, 92, 246, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(139, 92, 246, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: -1;
+        }
+
+        header {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 5%;
+            background: radial-gradient(circle at center, #1e1b4b 0%, var(--bg-deep) 100%);
+        }
+
+        header h1 {
+            font-size: var(--fs-h1);
+            font-weight: 800;
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 20px rgba(217, 70, 239, 0.4));
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: -50px auto 100px;
+        }
+
+        section {
+            background: var(--glass);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            padding: 60px 5%;
+            border-radius: 30px;
+            margin-bottom: 50px;
+        }
+
+        h2 { font-size: var(--fs-h2); margin-bottom: 2rem; display: flex; align-items: center; gap: 15px; }
+        h2::before { content: ""; width: 40px; height: 4px; background: var(--accent); display: inline-block; border-radius: 2px; }
+
+        .mega-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 24px; }
+
+        .info-card {
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 25px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .card-header h3 { font-size: 1.5rem; color: var(--secondary); display: flex; align-items: center; gap: 15px; }
+        .card-header h3 i { color: var(--accent); }
+
+        .toggle-icon { transition: transform 0.4s ease; color: var(--primary); }
+        .info-card.active .toggle-icon { transform: rotate(45deg); }
+
+        .card-content-wrapper { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s ease; }
+        .info-card.active .card-content-wrapper { grid-template-rows: 1fr; }
+        .card-content { overflow: hidden; }
+        .card-inner { padding: 0 30px 30px 30px; }
+
+        .topic-media { width: 100%; height: 280px; object-fit: cover; border-radius: 12px; margin-bottom: 20px; border: 1px solid var(--primary); }
+
+        .table-box { overflow-x: auto; margin: 20px 0; border: 1px solid var(--glass-border); border-radius: 8px; }
+        table { width: 100%; border-collapse: collapse; }
+        th { background: rgba(139, 92, 246, 0.2); padding: 12px; text-align: left; color: var(--primary); }
+        td { padding: 12px; border-bottom: 1px solid rgba(139, 92, 246, 0.1); color: var(--text-dim); }
+
+        footer { padding: 60px 5%; text-align: center; border-top: 1px solid var(--glass-border); background: rgba(15, 23, 42, 0.9); }
+        .footer-logo { font-size: 2rem; font-weight: 800; background: linear-gradient(to right, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+        @media (max-width: 768px) { .mega-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>REDES DEL COMPUTADOR</h1>
+    <p>Arquitectura, protocolos y estándares de interconexión global</p>
+</header>
+
+<div class="container">
+    
+    <section>
+        <h2>01. Servicios y Protocolos</h2>
+        <div class="mega-grid">
+            <div class="info-card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <h3><i class="fas fa-server"></i> Gestión de Red</h3>
+                    <span class="toggle-icon"><i class="fas fa-plus"></i></span>
+                </div>
+                <div class="card-content-wrapper">
+                    <div class="card-content">
+                        <div class="card-inner">
+                            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80" class="topic-media">
+                            <p><strong>DNS:</strong> Resuelve nombres de dominio en IPs. Utiliza el puerto 53 (UDP para consultas rápidas, TCP para transferencias de zona). Es vital para la navegación y el correo (registros MX).</p>
+                            <p><strong>DHCP:</strong> Basado en el modelo DORA. Asigna dinámicamente direcciones IP, máscaras de subred y puertas de enlace predeterminadas, evitando conflictos de IP en la red.</p>
+                            <p><strong>Estructura Jerárquica del DNS:</strong> Opera mediante una estructura de árbol invertido que incluye servidores raíz (Root), dominios de nivel superior (TLD como .com, .org) y servidores autoritativos, garantizando un sistema de resolución distribuido y altamente escalable a nivel global.</p>
+                            <p><strong>Operación de DHCP:</strong> El servidor DHCP administra un conjunto de direcciones IP (scope) y las "alquila" (lease) por un tiempo determinado. Al finalizar el tiempo, el cliente debe renovar la concesión o la IP volverá al pool disponible para otros dispositivos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <h3><i class="fas fa-exchange-alt"></i> Transferencia</h3>
+                    <span class="toggle-icon"><i class="fas fa-plus"></i></span>
+                </div>
+                <div class="card-content-wrapper">
+                    <div class="card-content">
+                        <div class="card-inner">
+                            <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80" class="topic-media">
+                            <p><strong>HTTP/S:</strong> El protocolo de la web. HTTPS utiliza TLS para el cifrado de extremo a extremo.</p>
+                            <p><strong>SSH:</strong> Sustituye a Telnet para administración remota segura. Cifra todo el tráfico, incluyendo credenciales, sobre el puerto 22.</p>
+                            <p><strong>FTP y SFTP:</strong> El Protocolo de Transferencia de Archivos (FTP) tradicional utiliza los puertos 20 (datos) y 21 (control). Debido a que transfiere datos en texto plano, ha sido mayormente desplazado por SFTP (que funciona sobre el protocolo seguro SSH) para proteger la integridad y confidencialidad de los archivos compartidos.</p>
+                            <p><strong>Protocolos de Correo:</strong> Para la transferencia de mensajes, los sistemas utilizan SMTP (Puerto 25 o 587) para el envío de correos, mientras que los protocolos POP3 e IMAP son empleados por los clientes para la recepción y sincronización de mensajes desde el servidor hacia los dispositivos locales.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>02. Puertos TCP/UDP</h2>
+        <div class="mega-grid">
+            <div class="info-card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <h3><i class="fas fa-door-closed"></i> Clasificación Técnica</h3>
+                    <span class="toggle-icon"><i class="fas fa-plus"></i></span>
+                </div>
+                <div class="card-content-wrapper">
+                    <div class="card-content">
+                        <div class="card-inner">
+                            <img src="https://images.unsplash.com/photo-1597733336794-12d05021d510?auto=format&fit=crop&w=800&q=80" class="topic-media">
+                            <p>Los puertos son puntos finales lógicos identificados por números de 16 bits. Permiten que múltiples aplicaciones compartan una sola dirección IP mediante la multiplexación.</p>
+                            <ul>
+                                <li><strong>Bien conocidos (0-1023):</strong> Servicios del sistema estandarizados. (Ej: HTTP en el puerto 80, HTTPS en el 443).</li>
+                                <li><strong>Registrados (1024-49151):</strong> Aplicaciones de usuario como bases de datos. (Ej: MySQL usa típicamente el 3306).</li>
+                                <li><strong>Dinámicos/Efímeros (49152-65535):</strong> Asignados temporalmente por el SO para conexiones cliente.</li>
+                            </ul>
+                            <p><strong>Concepto de Socket:</strong> La combinación de una dirección IP y un número de puerto se denomina "Socket" (por ejemplo, 192.168.1.10:80). Esto es lo que permite a un sistema operativo distinguir a qué pestaña del navegador o aplicación específica debe entregar los paquetes entrantes.</p>
+                            <p><strong>Diferencia Operativa:</strong> Mientras que un puerto TCP establece una conexión previa asegurando la entrega (ideal para web y transferencias), un puerto UDP lanza la información sin verificar la recepción, privilegiando la velocidad (ideal para streaming de video y juegos en línea).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>03. Arquitectura de Modelos</h2>
+        <div class="mega-grid">
+            <div class="info-card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <h3><i class="fas fa-layer-group"></i> Modelo OSI</h3>
+                    <span class="toggle-icon"><i class="fas fa-plus"></i></span>
+                </div>
+                <div class="card-content-wrapper">
+                    <div class="card-content">
+                        <div class="card-inner">
+                            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80" class="topic-media">
+                            <p>El estándar de 7 capas que define cómo los datos viajan desde el hardware hasta el usuario final. Cada capa interactúa solo con la superior e inferior.</p>
+                            <p><strong>Las 7 Capas del Modelo OSI:</strong></p>
+                            <ul>
+                                <li><strong>7. Aplicación:</strong> Interfaz directa con las aplicaciones del usuario final (Navegadores, clientes de correo).</li>
+                                <li><strong>6. Presentación:</strong> Traduce, cifra y comprime los datos para que sean legibles por el sistema receptor.</li>
+                                <li><strong>5. Sesión:</strong> Establece, mantiene y termina la comunicación (diálogos) entre dispositivos.</li>
+                                <li><strong>4. Transporte:</strong> Segmentación de datos y control de errores extremo a extremo (TCP/UDP).</li>
+                                <li><strong>3. Red:</strong> Enrutamiento lógico y direccionamiento (Direcciones IP y Routers).</li>
+                                <li><strong>2. Enlace de Datos:</strong> Direccionamiento físico (MAC), detección de errores y control de acceso al medio (Switches).</li>
+                                <li><strong>1. Física:</strong> Transmisión de señales binarias (eléctricas, de luz o radio) a través del medio físico (Cables, Hubs).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <h3><i class="fas fa-cubes"></i> El Stack TCP/IP (4 capas)</h3>
+                    <span class="toggle-icon"><i class="fas fa-plus"></i></span>
+                </div>
+                <div class="card-content-wrapper">
+                    <div class="card-content">
+                        <div class="card-inner">
+                            <p>Es el modelo pragmático de Internet. Se divide en cuatro niveles críticos donde cada uno cumple una función de encapsulamiento específica:</p>
+                            <ul>
+                                <li><strong>Acceso a Red:</strong> Maneja el hardware físico y el direccionamiento MAC. Protocolos: Ethernet, Wi-Fi (802.11), ARP y NDP.</li>
+                                <li><strong>Internet:</strong> Responsable del enrutamiento de paquetes a través de redes. Protocolos: IPv4, IPv6, ICMP (mensajes de control) e IGMP.</li>
+                                <li><strong>Transporte:</strong> Gestiona la comunicación extremo a extremo. Protocolos: TCP (orientado a conexión) y UDP (sin conexión).</li>
+                                <li><strong>Aplicación:</strong> Nivel donde residen los servicios que el usuario utiliza directamente. Protocolos: HTTP, DNS, SMTP, FTP y BGP.</li>
+                            </ul>
+                            <p>Esta estructura permite que una aplicación (Capa 4) funcione igual sin importar si el acceso físico (Capa 1) es fibra óptica o satelital.</p>
+                            <p><strong>Proceso de Encapsulamiento y PDUs:</strong> A medida que los datos descienden por el stack TCP/IP, se les añade información de control en forma de encabezados. La unidad de datos toma diferentes nombres (PDU o Unidad de Datos del Protocolo): en Aplicación son <em>Datos</em>, en Transporte se convierten en <em>Segmentos</em>, en Internet son <em>Paquetes</em>, en Acceso a Red son <em>Tramas</em> y, finalmente, se transmiten como <em>Bits</em>.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>04. El Protocolo TCP</h2>
+        <div class="mega-grid">
+            <div class="info-card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <h3><i class="fas fa-handshake"></i> Flujo de Datos Fiable</h3>
+                    <span class="toggle-icon"><i class="fas fa-plus"></i></span>
+                </div>
+                <div class="card-content-wrapper">
+                    <div class="card-content">
+                        <div class="card-inner">
+                            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80" class="topic-media">
+                            <p>TCP garantiza que los datos lleguen completos y en orden mediante el uso de números de secuencia y acuses de recibo (ACK). Si un segmento se pierde, TCP lo retransmite automáticamente.</p>
+                            <p>El control de congestión evita que el emisor sature la red, ajustando la tasa de envío según la capacidad detectada en tiempo real.</p>
+                            <p><strong>El Handshake de 3 Vías:</strong> Para establecer una conexión fiable antes de enviar cualquier dato, TCP utiliza un proceso de tres pasos: 1) El cliente envía un paquete <em>SYN</em> (Sincronizar). 2) El servidor responde con <em>SYN-ACK</em> (Sincronizar y Acuse de recibo). 3) El cliente confirma con un <em>ACK</em> final. Solo entonces comienza la transferencia de información.</p>
+                            <p><strong>Ventana Deslizante (Sliding Window):</strong> Es el mecanismo de control de flujo interno de TCP. El receptor le indica al emisor cuántos bytes de datos está dispuesto a recibir y almacenar en su búfer antes de enviar una confirmación. Esto evita que computadoras rápidas abrumen a dispositivos más lentos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>05. Elementos y Normas del Cableado</h2>
+        <div class="mega-grid">
+            <div class="info-card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <h3><i class="fas fa-network-wired"></i> Normativas TIA/EIA</h3>
+                    <span class="toggle-icon"><i class="fas fa-plus"></i></span>
+                </div>
+                <div class="card-content-wrapper">
+                    <div class="card-content">
+                        <div class="card-inner">
+                            <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80" class="topic-media">
+                            <p>La serie de normas ANSI/TIA-568 define los requisitos mínimos para el cableado de telecomunicaciones en edificios comerciales. Estas normas aseguran la interoperabilidad entre fabricantes.</p>
+                            <p><strong>Categorías y Rendimiento:</strong></p>
+                            <ul>
+                                <li><strong>Cat 5e:</strong> Hasta 1 Gbps a 100 MHz. El estándar base para redes domésticas.</li>
+                                <li><strong>Cat 6:</strong> Hasta 10 Gbps en distancias cortas (37-55m) a 250 MHz. Reduce la interferencia (crosstalk).</li>
+                                <li><strong>Cat 6A:</strong> Soporta 10 Gbps a 100 metros completos usando 500 MHz.</li>
+                            </ul>
+                            <p><strong>Certificación:</strong> Para cumplir la norma, se deben medir parámetros como la Atenuación, NEXT (Near-End Crosstalk), y Return Loss, asegurando que el enlace soporte las velocidades prometidas.</p>
+                            <p><strong>Estándares de Terminación (T568A y T568B):</strong> Son los códigos de colores obligatorios para crimpar conectores RJ-45. Aunque ambos son funcionalmente idénticos si se usan en ambos extremos de un cable directo, el estándar T568B es el más adoptado en instalaciones comerciales. Un cable cruzado (usado históricamente para conectar dispositivos iguales) lleva T568A en una punta y T568B en la otra.</p>
+                            <p><strong>Fibra Óptica:</strong> Complementando al cobre, la normativa también regula la fibra óptica, dividida principalmente en Monomodo (SMF) para largas distancias (usando tecnología láser) y Multimodo (MMF) para distancias más cortas dentro del mismo edificio (usando luz LED o VCSEL).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>06. Ancho de Banda y Rendimiento</h2>
+        <div class="mega-grid">
+            <div class="info-card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <h3><i class="fas fa-tachometer-alt"></i> Medición y Tasa de Transferencia</h3>
+                    <span class="toggle-icon"><i class="fas fa-plus"></i></span>
+                </div>
+                <div class="card-content-wrapper">
+                    <div class="card-content">
+                        <div class="card-inner">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" class="topic-media">
+                            <p>La capacidad de una red se mide en bits por segundo (bps). Sin embargo, la velocidad percibida por el usuario depende de la eficiencia de los protocolos.</p>
+                            <ul>
+                                <li><strong>Throughput:</strong> Es la cantidad de datos reales que pasan por el medio en un tiempo dado, incluyendo encabezados de protocolos (overhead).</li>
+                                <li><strong>Goodput:</strong> La tasa de datos útiles (carga útil) que llega a la aplicación. Siempre es menor que el Throughput.</li>
+                                <li><strong>BDP (Bandwidth-Delay Product):</strong> Determina cuántos datos pueden estar "en vuelo" en el cable. Es crucial para optimizar el tamaño de la ventana en conexiones TCP de larga distancia.</li>
+                            </ul>
+                            <p>Herramientas como <strong>Iperf3</strong> permiten medir el rendimiento bruto, mientras que <strong>Wireshark</strong> ayuda a identificar retransmisiones que bajan la tasa efectiva.</p>
+                            <p><strong>Latencia (Ping):</strong> Más allá de la velocidad de transferencia, la latencia es el tiempo que tarda un paquete en ir del origen al destino y regresar. Una red con un ancho de banda altísimo pero alta latencia se sentirá lenta al navegar o usar bases de datos interactivas.</p>
+                            <p><strong>Jitter:</strong> Se refiere a la variación de la latencia en el tiempo. Si los paquetes llegan con intervalos irregulares, se produce jitter, lo cual es devastador para servicios en tiempo real como la voz sobre IP (VoIP) o las videollamadas, provocando cortes en el audio o video robótico.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>07. Tecnología de redes: Token Ring</h2>
+        <div class="mega-grid">
+            <div class="info-card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <h3><i class="fas fa-dot-circle"></i> Determinismo y Alta Disponibilidad</h3>
+                    <span class="toggle-icon"><i class="fas fa-plus"></i></span>
+                </div>
+                <div class="card-content-wrapper">
+                    <div class="card-content">
+                        <div class="card-inner">
+                            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" class="topic-media">
+                            <p>Token Ring (IEEE 802.5) no solo era un anillo, era un sistema <strong>determinista</strong>. A diferencia de Ethernet (donde las estaciones compiten y hay colisiones), en Token Ring se sabe exactamente cuándo podrá transmitir una estación.</p>
+                            
+                            <p><strong>Puntos de Ingeniería Avanzada:</strong></p>
+                            <ul>
+                                <li><strong>Active Monitor (AM):</strong> En cada anillo, una estación se elige como Monitor Activo. Su función es vigilar que el "Token" no se pierda. Si el AM detecta que no hay token circulando, genera uno nuevo para reactivar la red.</li>
+                                <li><strong>Beaconing (Señalización de fallos):</strong> Si un cable se rompe, las estaciones entran en un estado de "Beacon". Envían tramas especiales para identificar exactamente entre qué dos nodos está la falla, permitiendo que el MAU (concentrador) aísle el segmento defectuoso.</li>
+                                <li><strong>Prioridad de Mensajes:</strong> El token tiene bits de prioridad. Una estación solo puede "atrapar" el token si su mensaje tiene una prioridad igual o superior a la del token actual.</li>
+                            </ul>
+                            <p><strong>HSTR (High-Speed Token Ring):</strong> Aunque Token Ring murió frente a Ethernet, llegó a existir una versión de 100 Mbps que intentó competir, pero los altos costos de los chipsets de IBM lo hicieron inviable.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2>08. Tecnología de redes: Metro-Ethernet</h2>
+        <div class="mega-grid">
+            <div class="info-card">
+                <div class="card-header" onclick="toggleCard(this)">
+                    <h3><i class="fas fa-city"></i> Redes Metropolitanas (MAN)</h3>
+                    <span class="toggle-icon"><i class="fas fa-plus"></i></span>
+                </div>
+                <div class="card-content-wrapper">
+                    <div class="card-content">
+                        <div class="card-inner">
+                            <img src="https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?auto=format&fit=crop&w=800&q=80" class="topic-media">
+                            <p>Utiliza Ethernet para conectar sedes corporativas en una ciudad. Funciona principalmente en la <strong>Capa 2</strong>, permitiendo que sucursales remotas parezcan estar conectadas al mismo switch local.</p>
+                            <p><strong>Ventajas de la Transición:</strong> Antes de Metro-Ethernet, las empresas dependían de conexiones WAN tradicionales complejas y costosas (como Frame Relay o líneas T1/E1). Metro-Ethernet trajo la simplicidad, alta escalabilidad de ancho de banda y la rentabilidad de las interfaces Ethernet estándar de las redes LAN al entorno metropolitano.</p>
+                            <p><strong>Servicios MEF (Metro Ethernet Forum):</strong> La estandarización de esta tecnología define distintos tipos de servicios. Los más populares son <em>E-Line</em>, que proporciona conectividad punto a punto emulando un cable directo entre dos sedes, y <em>E-LAN</em>, que ofrece conectividad multipunto a multipunto, donde múltiples sucursales se comunican entre sí como si formaran parte de una misma gran red local.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<footer>
+    <div class="footer-logo">UptecMC</div>
+    <p>Redes del Computador &copy; 2026</p>
+    <p style="font-size: 1.1rem; margin-top: 10px; color: var(--accent); font-weight: bold;">Prof: Disney Duran</p>
+</footer>
+
+<script>
+    function toggleCard(element) {
+        const card = element.closest('.info-card');
+        card.classList.toggle('active');
+    }
+</script>
+
+</body>
+</html>
